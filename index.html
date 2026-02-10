@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOCIENCIA 2026 | National Biotech Conference</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #60a5fa;
+            --primary-bright: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #a78bfa;
+            --accent: #22d3ee;
+            --accent-bright: #06b6d4;
+            --dark: #0f172a;
+            --dark-lighter: #1e293b;
+            --gray: #64748b;
+            --light-gray: #cbd5e1;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            --gradient-bright: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* Scrolling Themes Animation */
+        @keyframes scrollThemes {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            -webkit-backdrop-filter: blur(16px);
+backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            background-size: 2000px 100%;
+        }
+
+        .logo img {
+            height: 50px;
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-bright);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gradient-bright);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            color: white !important;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.6);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+            background: 
+                radial-gradient(ellipse at top left, rgba(96, 165, 250, 0.2), transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(167, 139, 250, 0.2), transparent 50%),
+                var(--dark);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.08) 50%, transparent 100%),
+                linear-gradient(0deg, transparent 0%, rgba(167, 139, 250, 0.08) 50%, transparent 100%);
+            background-size: 120px 120px;
+            opacity: 0.4;
+            animation: gridMove 25s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 120px 120px; }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+        }
+
+        .hero-logo {
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-logo img {
+            max-width: 280px;
+            filter: drop-shadow(0 0 50px rgba(96, 165, 250, 0.7)) brightness(1.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(96, 165, 250, 0.15);
+            border: 2px solid rgba(96, 165, 250, 0.4);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(96, 165, 250, 0.5);
+            animation: fadeInUp 1s ease-out 0.4s both;
+            filter: brightness(1.4);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--light-gray);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-org {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--light-gray);
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-bright);
+            color: white;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.7);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(96, 165, 250, 0.5);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-bright);
+            background: rgba(59, 130, 246, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3.5rem 0;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(96, 165, 250, 0.12);
+            padding: 1.8rem 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            min-width: 110px;
+            transition: all 0.3s;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-bright);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .countdown-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--gradient-bright);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            filter: brightness(1.3);
+        }
+
+        .countdown-label {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* About Section with Background */
+        .about-section {
+            padding: 8rem 0;
+            position: relative;
+            background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), 
+                        url('simats_engineering.webp') center/cover fixed;
+            border-top: 1px solid rgba(96, 165, 250, 0.2);
+            border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Cards with animations */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            -webkit-backdrop-filter: blur(10px);
+backdrop-filter: blur(10px);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-bright);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 0 25px 70px rgba(59, 130, 246, 0.4);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--light-gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Events Section */
+        .events-section {
+            padding: 8rem 0;
+            background: var(--dark);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .day-card {
+            background: var(--dark-lighter);
+            border-radius: 25px;
+            padding: 3.5rem;
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            transition: all 0.4s;
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        .day-card:nth-child(1) { animation-delay: 0.1s; }
+        .day-card:nth-child(2) { animation-delay: 0.3s; }
+        .day-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .day-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-bright);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .day-header {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .day-header h3 {
+            font-size: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .day-header .subtitle {
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .event-list {
+            list-style: none;
+        }
+
+        .event-list li {
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--light-gray);
+            font-weight: 600;
+            background: rgba(96, 165, 250, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-bright);
+            transition: all 0.3s;
+        }
+
+        .event-list li:hover {
+            padding-left: 2rem;
+            background: rgba(96, 165, 250, 0.12);
+            border-left-width: 6px;
+            color: var(--white);
+        }
+
+        /* Themes Section with Scrolling Animation */
+        .themes-section {
+            padding: 8rem 0;
+            background: var(--dark-lighter);
+            overflow: hidden;
+        }
+
+        .themes-scroll-container {
+            margin-top: 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .themes-scroll-container::before,
+        .themes-scroll-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 150px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .themes-scroll-container::before {
+            left: 0;
+            background: linear-gradient(to right, var(--dark-lighter), transparent);
+        }
+
+        .themes-scroll-container::after {
+            right: 0;
+            background: linear-gradient(to left, var(--dark-lighter), transparent);
+        }
+
+        .themes-track {
+            display: flex;
+            gap: 2rem;
+            animation: scrollThemes 40s linear infinite;
+            width: max-content;
+        }
+
+        .themes-track:hover {
+            animation-play-state: paused;
+        }
+
+        .theme-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-width: 320px;
+            flex-shrink: 0;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            border-color: var(--primary-bright);
+            background: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .theme-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Speaker Section */
+        .speaker-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 30px;
+            padding: 4.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            margin-top: 5rem;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.4s;
+        }
+
+        .speaker-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(59, 130, 246, 0.4);
+        }
+
+        .speaker-image {
+            flex-shrink: 0;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .speaker-image img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-bright);
+            box-shadow: 0 25px 70px rgba(59, 130, 246, 0.5);
+            transition: all 0.4s;
+        }
+
+        .speaker-image img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .speaker-info {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .speaker-info span {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .speaker-info h3 {
+            font-size: 2.5rem;
+            margin: 0.8rem 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .speaker-info .title {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .speaker-info p {
+            color: var(--light-gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Guidelines */
+        .guidelines-section {
+            padding: 8rem 0;
+            background: var(--dark);
+        }
+
+        .guidelines-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .guideline-card {
+            background: var(--dark-lighter);
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            border-radius: 25px;
+            padding: 3.5rem;
+            border-left: 6px solid var(--primary-bright);
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .guideline-card:nth-child(1) { animation-delay: 0.1s; }
+        .guideline-card:nth-child(2) { animation-delay: 0.2s; }
+        .guideline-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .guideline-card:hover {
+            transform: translateX(10px);
+            border-left-width: 10px;
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.3);
+        }
+
+        .guideline-card h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .guideline-card ul,
+        .guideline-card ol {
+            color: var(--light-gray);
+            line-height: 2.2;
+            margin-left: 1.8rem;
+            font-size: 1.05rem;
+        }
+
+        .guideline-card li {
+            margin-bottom: 1.2rem;
+        }
+
+        .guideline-card strong {
+            color: white;
+        }
+
+        /* Pricing */
+        .pricing-section {
+            padding: 8rem 0;
+            background: var(--dark-lighter);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--dark);
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            border-radius: 25px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.1s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.2s; }
+        .pricing-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .pricing-card.featured {
+            border-color: var(--primary-bright);
+            transform: scale(1.08);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-bright);
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            border-color: var(--primary-bright);
+            box-shadow: 0 25px 70px rgba(59, 130, 246, 0.5);
+        }
+
+        .pricing-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--gradient-bright);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1.5rem 0;
+            filter: brightness(1.3);
+        }
+
+        .price-desc {
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--dark-lighter);
+            border-radius: 25px;
+            padding: 4rem;
+            margin-top: 5rem;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .payment-section:hover {
+            border-color: var(--primary-bright);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .payment-section h3 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            background: var(--gradient-bright);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .payment-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .bank-item {
+            background: rgba(96, 165, 250, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            transition: all 0.3s;
+        }
+
+        .bank-item:hover {
+            background: rgba(96, 165, 250, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .bank-item strong {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .bank-item span {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .qr-code img {
+            max-width: 280px;
+            border-radius: 20px;
+            border: 3px solid rgba(96, 165, 250, 0.3);
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+        }
+
+        .qr-code img:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-bright);
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 8rem 0;
+            background: var(--dark);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-card {
+            background: var(--dark-lighter);
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            animation: fadeInUp 0.6s ease-out both;
+            transition: all 0.3s;
+        }
+
+        .contact-card:nth-child(1) { animation-delay: 0.1s; }
+        .contact-card:nth-child(2) { animation-delay: 0.2s; }
+        .contact-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-bright);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .contact-card p {
+            color: var(--light-gray);
+            margin-bottom: 0.9rem;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .contact-card strong {
+            color: white;
+        }
+
+        .contact-info {
+            background: rgba(59, 130, 246, 0.12);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .contact-info a {
+            color: var(--primary-bright);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+/* Registration Links Container - Improved Layout */
+.registration-links-container {
+    background: rgba(59, 130, 246, 0.1);
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-radius: 25px;
+    padding: 5rem 4rem;
+    margin-top: 6rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.registration-links-title {
+    font-size: 2.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.registration-links-subtitle {
+    font-size: 1.15rem;
+    color: var(--light-gray);
+    text-align: center;
+    margin-bottom: 3.5rem;
+    font-weight: 500;
+}
+
+.registration-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.registration-links-grid .btn {
+    padding: 1.3rem 2rem;
+    font-size: 1.05rem;
+    text-align: center;
+    transition: all 0.4s;
+}
+
+.registration-links-grid .btn:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .registration-links-container {
+        padding: 3.5rem 2rem;
+        margin-top: 4rem;
+    }
+
+    .registration-links-title {
+        font-size: 1.8rem;
+    }
+
+    .registration-links-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .registration-links-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+        /* Footer */
+        footer {
+            background: var(--dark-lighter);
+            border-top: 2px solid rgba(96, 165, 250, 0.2);
+            padding: 5rem 0 2.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 5rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            background: var(--gradient-bright);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-bright);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(96, 165, 250, 0.2);
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: var(--gradient-bright);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+            border: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            animation: pulse 2s infinite;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.7);
+        }
+
+        /* Registration Links Container */
+        .registration-links-container {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 25px;
+            padding: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: var(--dark);
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .speaker-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .schedule-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-content {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .themes-track {
+                animation: scrollThemes 30s linear infinite;
+            }
+        }
+        /* Enhanced Mobile & Laptop Responsiveness */
+
+/* Laptop screens (1200px+) - optimize spacing */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+        padding: 0 40px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        padding-top: 80px;
+    }
+
+    .hero h1 {
+        font-size: 5rem;
+    }
+
+    .section-title {
+        font-size: 3.5rem;
+    }
+
+    .cards-grid {
+        gap: 3rem;
+    }
+
+    .schedule-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
+    .speaker-section {
+        gap: 5rem;
+    }
+}
+
+/* Tablets (768px - 1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .container {
+        max-width: 100%;
+        padding: 0 30px;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .countdown {
+        gap: 1rem;
+    }
+
+    .countdown-item {
+        padding: 1.2rem 1.8rem;
+        min-width: 90px;
+    }
+
+    .countdown-number {
+        font-size: 2.5rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .speaker-section {
+        padding: 3.5rem;
+        gap: 3rem;
+    }
+
+    .speaker-image img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+/* Mobile screens (320px - 767px) */
+@media (max-width: 767px) {
+    .container {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    /* Navigation */
+    nav .container {
+        padding: 0.8rem 16px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .logo img {
+        height: 40px;
+    }
+
+    nav ul {
+        top: 60px;
+        padding: 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: auto;
+        padding: 100px 0 60px;
+    }
+
+    .hero-logo img {
+        max-width: 180px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+
+    .hero-badge {
+        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-org {
+        font-size: 0.9rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 10px;
+    }
+
+    .btn {
+        padding: 0.9rem 1.8rem;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    /* Countdown */
+    .countdown {
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    .countdown-item {
+        padding: 1rem 1.2rem;
+        min-width: 70px;
+        border-radius: 15px;
+    }
+
+    .countdown-number {
+        font-size: 2rem;
+    }
+
+    .countdown-label {
+        font-size: 0.8rem;
+    }
+
+    /* Sections */
+    .about-section,
+    .events-section,
+    .themes-section,
+    .guidelines-section,
+    .pricing-section,
+    .contact-section {
+        padding: 4rem 0;
+    }
+
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Cards */
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card {
+        padding: 2rem;
+        border-radius: 20px;
+    }
+
+    .card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+    }
+
+    /* Events */
+    .schedule-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .day-card {
+        padding: 2rem;
+        border-radius: 20px;
+    }
+
+    .day-header h3 {
+        font-size: 1.4rem;
+    }
+
+    .event-list li {
+        padding: 0.9rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* Themes */
+    .theme-card {
+        min-width: 260px;
+        padding: 2rem;
+    }
+
+    .theme-card h4 {
+        font-size: 1rem;
+    }
+
+    /* Speaker */
+    .speaker-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 2.5rem;
+        gap: 2rem;
+    }
+
+    .speaker-image img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .speaker-info h3 {
+        font-size: 1.6rem;
+    }
+
+    .speaker-info .title {
+        font-size: 1rem;
+    }
+
+    .speaker-info p {
+        font-size: 0.95rem;
+    }
+
+    /* Guidelines */
+    .guideline-card {
+        padding: 2rem;
+    }
+
+    .guideline-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .guideline-card ul,
+    .guideline-card ol {
+        margin-left: 1.2rem;
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .guideline-card li {
+        margin-bottom: 1rem;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .pricing-card {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .pricing-card.featured {
+        transform: scale(1);
+    }
+
+    .price {
+        font-size: 2.5rem;
+    }
+
+    /* Payment */
+    .payment-section {
+        padding: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .bank-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .qr-code img {
+        max-width: 100%;
+    }
+
+    /* Contact */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-card {
+        padding: 2rem;
+    }
+
+    .contact-card h4 {
+        font-size: 1.2rem;
+    }
+
+    .contact-info {
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .contact-info p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+        padding: 3rem 0 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .footer-brand h3 {
+        font-size: 1.4rem;
+    }
+
+    .footer-brand p {
+        font-size: 0.9rem;
+    }
+
+    .footer-links h4 {
+        font-size: 1rem;
+    }
+
+    .footer-links a {
+        font-size: 0.9rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .footer-bottom {
+        font-size: 0.85rem;
+        padding-top: 1.5rem;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.4rem;
+    }
+
+    /* Registration Links */
+    .registration-links-container {
+        padding: 2.5rem 1.5rem;
+        margin-top: 3rem;
+    }
+
+    .registration-links-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .registration-links-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .registration-links-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .registration-links-grid .btn {
+        padding: 1rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small screens (320px - 479px) */
+@media (max-width: 479px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .countdown-item {
+        min-width: 60px;
+        padding: 0.8rem 1rem;
+    }
+
+    .countdown-number {
+        font-size: 1.6rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .pricing-card.featured::before {
+        font-size: 0.7rem;
+        padding: 0.4rem 1.2rem;
+        top: -15px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <img src="college logo.png"  alt="SIMATS">
+                                <img src="college logo2.png"  alt="SIMATS">
+
+                <span>BIOCIENCIA 2026</span>
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#themes">Themes</a></li>
+                <li><a href="#events">Schedule</a></li>
+                <li><a href="#guidelines">Guidelines</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#registration" class="nav-cta">Register Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <img src="logo.png" alt="BIOCIENCIA 2026">
+                </div>
+                <span class="hero-badge">SIMATS Engineering, Chennai</span>
+                <h1>BIOCIENCIA 2026</h1>
+                <p class="hero-subtitle">3rd National Conference on Biotechnology & Applied Bio-Sciences</p>
+                <p class="hero-org">Organized by Institute of Biotechnology, Department of Medical Biotechnology</p>
+                <p>Shaping the future of bio-innovation on March 13–14, 2026</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#registration" class="btn btn-primary">Reserve Your Seat</a>
+                    <a href="#about" class="btn btn-secondary">Explore Mission</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with SIMATS Building Background -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Welcome</span>
+                    <h2 class="section-title">About the Conference</h2>
+                    <p class="section-subtitle">The BIOCIENCIA 2026 – "3rd National Conference and Technical Symposium on Recent Developments in Applied Bio-Sciences and Biotechnology" is a significant scientific event showcasing the latest advancements in these fields.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>SIMATS University</h3>
+                        <p>Saveetha Institute of Medical and Technical Sciences (SIMATS) is a leading deemed-to-be university in Chennai, India. With a commitment to providing quality education, SIMATS nurtures a dynamic and innovative environment, preparing students for leadership roles in their respective fields.</p>
+                    </div>
+                    <div class="card">
+                        <h3>SIMATS Engineering</h3>
+                        <p>SIMATS Engineering focuses on delivering transformative education, integrating technical expertise with social responsibility. It aims to foster future engineers capable of driving innovation and contributing to sustainable development.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Dept. Medical Biotech</h3>
+                        <p>The organizing powerhouse driving the fusion of medicine and biotechnology. With state-of-the-art laboratories and research facilities, we prepare students for groundbreaking discoveries in medical biotechnology.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">The Event Agenda</span>
+                <h2 class="section-title">Two days of excellence</h2>
+                <p class="section-subtitle">Technical mastery and cultural celebration</p>
+            </div>
+
+            <div class="schedule-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3>Day 01 — Technical</h3>
+                        <p class="subtitle">📍 SOLAI HALL - SIMATS</p>
+                    </div>
+                    <ul class="event-list">
+                        <li> Oral Presentation</li>
+                        <li> Poster Presentation</li>
+                        <li> Bio Modelling</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3>Day 02 — Non-Technical</h3>
+                        <p class="subtitle">📍 NALLI ARANGAM - SIMATS</p>
+                    </div>
+                    <ul class="event-list">
+                        <li> Dance & Singing</li>
+                        <li> Treasure Hunt</li>
+                        <li> Find The BGM</li>
+                        <li> Guess The Lyrics</li>
+                        <li> Mobile Gaming</li>
+                        <li> Business Marketing</li>
+                        <li> Short Film</li>
+                        <li> Fashion Show</li>
+                        <li> Cineholic</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3>Day 02 — Sports</h3>
+                        <p class="subtitle">📍 Sports Complex - SIMATS</p>
+                    </div>
+                    <ul class="event-list">
+                        <li> Cricket</li>
+                        <li> Football</li>
+                        <li> Volleyball</li>
+                        <li> Kho-Kho</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Themes Section with Scrolling Animation -->
+    <section id="themes" class="themes-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Research Themes</span>
+                <h2 class="section-title">Focused pillars of modern Bio-Sciences</h2>
+            </div>
+        </div>
+
+        <div class="themes-scroll-container">
+            <div class="themes-track">
+                <!-- First set of themes -->
+                <div class="theme-card"><h4>Agricultural Biotechnology</h4></div>
+                <div class="theme-card"><h4>Medical Biotechnology</h4></div>
+                <div class="theme-card"><h4>Bioinformatics</h4></div>
+                <div class="theme-card"><h4>Genetic Engineering</h4></div>
+                <div class="theme-card"><h4>Nanobiotechnology</h4></div>
+                <div class="theme-card"><h4>Environmental Biotechnology</h4></div>
+                <div class="theme-card"><h4>Industrial Biotechnology</h4></div>
+                <div class="theme-card"><h4>Food Biotechnology</h4></div>
+                <div class="theme-card"><h4>Molecular Biology</h4></div>
+                <div class="theme-card"><h4>Chemical Engineering</h4></div>
+                <div class="theme-card"><h4>Biopharmaceutical Technology</h4></div>
+                <div class="theme-card"><h4>Applied Bio-Sciences</h4></div>
+                <div class="theme-card"><h4>Neuro Biology</h4></div>
+                <div class="theme-card"><h4>Marine Biotechnology</h4></div>
+                
+                <!-- Duplicate for seamless loop -->
+                <div class="theme-card"><h4>Agricultural Biotechnology</h4></div>
+                <div class="theme-card"><h4>Medical Biotechnology</h4></div>
+                <div class="theme-card"><h4>Bioinformatics</h4></div>
+                <div class="theme-card"><h4>Genetic Engineering</h4></div>
+                <div class="theme-card"><h4>Nanobiotechnology</h4></div>
+                <div class="theme-card"><h4>Environmental Biotechnology</h4></div>
+                <div class="theme-card"><h4>Industrial Biotechnology</h4></div>
+                <div class="theme-card"><h4>Food Biotechnology</h4></div>
+                <div class="theme-card"><h4>Molecular Biology</h4></div>
+                <div class="theme-card"><h4>Chemical Engineering</h4></div>
+                <div class="theme-card"><h4>Biopharmaceutical Technology</h4></div>
+                <div class="theme-card"><h4>Applied Bio-Sciences</h4></div>
+                <div class="theme-card"><h4>Neuro Biology</h4></div>
+                <div class="theme-card"><h4>Marine Biotechnology</h4></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Speaker Section -->
+            <div class="speaker-section">
+                <div class="speaker-image">
+                    <img src="arumugam.png" alt="Dr. Arumugam Rajavelu">
+                </div>
+                <div class="speaker-info">
+                    <span>Keynote Speaker</span>
+                    <h3>Dr. Arumugam Rajavelu</h3>
+                    <p class="title">Associate Professor, IIT Madras</p>
+                    <p>A visionary researcher in epigenetics and molecular biology, sharing insights that bridge the gap between discovery and application.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines -->
+    <section id="guidelines" class="guidelines-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">For Participants</span>
+                <h2 class="section-title">Event Guidelines</h2>
+                <p class="section-subtitle">Please read carefully before submitting</p>
+            </div>
+
+            <div class="guidelines-grid">
+                <div class="guideline-card">
+                    <h3>🎤 Oral Presentation</h3>
+                    <ol>
+                        <li><strong>Duration:</strong> 4 minutes presentation + 2 minutes Q&A</li>
+                        <li><strong>Slides:</strong> Maximum 10 PowerPoint slides</li>
+                        <li><strong>Mode:</strong> Outside TN: Online/Offline choice | Tamil Nadu: Offline mandatory</li>
+                        <li><strong>Abstract:</strong> Maximum 250 words with relevant keywords</li>
+                        <li><strong>Author:</strong> Underline presenting author name</li>
+                        <li><strong>Presenters:</strong> Faculty/Scholars: 1 per title | Students: Up to 2 per title</li>
+                    </ol>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>🖼️ Poster Presentation</h3>
+                    <ul>
+                        <li><strong>Title:</strong> Maximum 2 lines</li>
+                        <li><strong>Authors:</strong> List 3 authors, mark corresponding (*), underline presenter</li>
+                        <li><strong>Font:</strong> Times New Roman, Title: 14pt, Text: 12pt</li>
+                        <li><strong>Abstract:</strong> 250 words max, 5 keywords max</li>
+                        <li><strong>Presenter:</strong> Only one per poster</li>
+                        <li><strong>Template:</strong> Sent via email after acceptance</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>🧬 Bio Modelling</h3>
+                    <p><strong>Format:</strong> Single round | Physical or Digital models | 5-7 min presentation + 3 min Q&A</p>
+                    <p><strong>Team:</strong> 1-4 participants from any background</p>
+                    <p><strong>Themes:</strong> Biomedical Eng., Molecular Biology, Physiology, Environmental, Synthetic Biology</p>
+                    <p><strong>Judging:</strong> Scientific accuracy, creativity, functionality, presentation, sustainability</p>
+                    <p><strong>Rules:</strong> Original work only, no plagiarism, hazardous materials need approval</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section id="registration" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Registration</span>
+                <h2 class="section-title">Join the revolution</h2>
+                <p class="section-subtitle">Select your category and secure your spot</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h4>Students</h4>
+                    <div class="price">₹300</div>
+                    <p class="price-desc">Full access to technical sessions & certificates</p>
+                    <a href="#payment" class="btn btn-primary">Register</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h4>Scholars & Faculty</h4>
+                    <div class="price">₹500 / ₹1000</div>
+                    <p class="price-desc">Extended networking & research showcase opportunities</p>
+                    <a href="#payment" class="btn btn-primary">Register</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h4>Non-Technical</h4>
+                    <div class="price">₹99</div>
+                    <p class="price-desc">Access to cultural events and gaming zones</p>
+                    <a href="#payment" class="btn btn-primary">Register</a>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="payment-section" id="payment">
+                <h3>Payment Details</h3>
+                <div class="payment-content">
+                    <div class="bank-grid">
+                        <div class="bank-item">
+                            <strong>Account Name</strong>
+                            <span>Saveetha School of Engineering</span>
+                        </div>
+                        <div class="bank-item">
+                            <strong>Account Number</strong>
+                            <span>6074883871</span>
+                        </div>
+                        <div class="bank-item">
+                            <strong>Bank</strong>
+                            <span>Indian Bank</span>
+                        </div>
+                        <div class="bank-item">
+                            <strong>Branch</strong>
+                            <span>Valarpuram</span>
+                        </div>
+                        <div class="bank-item">
+                            <strong>IFSC Code</strong>
+                            <span>IDIB000V060</span>
+                        </div>
+                        <div class="bank-item">
+                            <strong>UPI ID</strong>
+                            <span>9894970549@indianbk</span>
+                        </div>
+                    </div>
+                    <div class="qr-code">
+                        <img src="scanner.jpg" alt="Scan & Pay">
+                    </div>
+                </div>
+                <p style="text-align: center; color: var(--gray); margin-top: 2.5rem; font-size: 1.05rem;">* Registration fees are non-refundable</p>
+                <p style="text-align: center; color: var(--accent); margin-top: 1rem; font-size: 1.1rem; font-weight: 600;">⚠️ SIMATS internal participants are exempt from fees</p>
+            </div>
+
+            <!-- Registration Links -->
+            <div class="registration-links-container">
+                <h3 class="registration-links-title">Ready to be part of the excitement?</h3>
+               
+                <p class="registration-links-subtitle">Click the links below to register for your preferred events</p>
+                <div class="registration-links-grid">
+                    <a href="https://forms.gle/oral" class="btn btn-primary">🎤 Oral Presentation</a>
+                    <a href="https://forms.gle/poster" class="btn btn-primary">🖼️ Poster Presentation</a>
+                    <a href="https://forms.gle/biomodel" class="btn btn-primary">🧬 Bio Modelling</a>
+                    <a href="https://forms.gle/nontech" class="btn btn-primary">🎭 Non-Technical</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact Us</span>
+                <h2 class="section-title">Get in touch</h2>
+                <p class="section-subtitle">For queries regarding registration or paper submission</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Convener</h4>
+                    <p><strong>Dr. I. Praveen Kumar</strong></p>
+                    <p>Assistant Professor (SG)</p>
+                    <p>Department of Medical Biotechnology</p>
+                    <p>📱 +91 97881 66904</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Co-Convener</h4>
+                    <p><strong>Dr. S. Moogambigai</strong></p>
+                    <p>Assistant Professor (SG)</p>
+                    <p>Department of Medical Biotechnology</p>
+                    <p>📱 +91 96000 99245</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Venue</h4>
+                    <p><strong>SIMATS Engineering</strong></p>
+                    <p>Saveetha Nagar, Thandalam</p>
+                    <p>Chennai, Tamil Nadu 602105</p>
+                    <p>🌐 <a href="https://maps.app.goo.gl/PznShX1tMVJMxrkAA" target="_blank" rel="noopener noreferrer" style="color: var(--primary-bright);">View on Map</a></p>
+                </div>
+            </div>
+
+                <div class="contact-info">
+                <p style="text-align: center; font-size: 1.15rem; line-height: 2;">
+                    📧 <a href="mailto:biociencia2k24@gmail.com">biociencia2k24@gmail.com</a> &nbsp;&nbsp;|&nbsp;&nbsp;
+                    📱 +91 97881 66904 &nbsp;&nbsp;|&nbsp;&nbsp;
+                    📸 <a href="https://www.instagram.com/medical_biotechnology_simats/" target="_blank" rel="noopener noreferrer">@medical_biotechnology_simats</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>BIOCIENCIA 2026</h3>
+                    <p>National Conference on Biotechnology & Applied Bio-Sciences. Join the brightest minds in Academic Research and Industry to solve the greatest challenges of our century.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#themes">Research Themes</a></li>
+                        <li><a href="#events">Schedule</a></li>
+                        <li><a href="#registration">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#guidelines">Guidelines</a></li>
+                        <li><a href="#payment">Payment Info</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#about">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BIOCIENCIA. All Rights Reserved. | Department of Medical Biotechnology, SIMATS Engineering</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const eventDate = new Date('March 13, 2026 09:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                document.querySelector('.countdown').innerHTML = '<h2 style="color: var(--primary-bright); font-size: 3rem;">Event Started! 🎉</h2>';
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('%c🧬 BIOCIENCIA 2026', 'color: #3b82f6; font-size: 28px; font-weight: bold;');
+        console.log('%cMarch 13-14, 2026 | SIMATS Engineering', 'color: #8b5cf6; font-size: 16px;');
+    </script>
+</body>
+</html>
